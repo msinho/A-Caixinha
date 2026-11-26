@@ -87,6 +87,48 @@ header{background:linear-gradient(135deg,#1b3a8c,#3b6bd6);color:#fff;border:0}he
 #pig{width:88px;height:84px}
 #pig img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px rgba(80,120,255,.3))}
 .pw{position:relative;display:block;width:100%;height:100%}.pw i{position:absolute;right:-6px;top:-6px;font-style:normal;font-size:20px}
+#pig{position:relative}
+#pig::before{content:"";position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle,rgba(111,152,242,.22),transparent 70%)}
+#pig .pw{z-index:1}
+#pig img{filter:none;transition:transform .2s}
+#pig:hover img{transform:scale(1.07) rotate(-2deg)}
+@keyframes drp{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(5px) scale(1.03,.94)}}
+.coin{position:absolute;left:50%;top:0;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fb2ff,#2f5fcf);color:#fff;font:700 13px/20px system-ui;text-align:center;border:2px solid #a9c2ff;z-index:3;animation:cin .8s ease-in forwards}
+.coin.up{animation:cout .8s ease-out forwards}
+@keyframes cin{from{transform:translateY(-36px) rotate(0);opacity:0}30%{opacity:1}to{transform:translateY(14px) rotate(360deg);opacity:0}}
+@keyframes cout{from{transform:translateY(14px);opacity:0}30%{opacity:1}to{transform:translateY(-40px) rotate(300deg);opacity:0}}
+@supports(height:100dvh){html,body{height:100dvh}}
+#app.on{display:flex;max-width:760px;height:100%}
+header{order:0}.mas{order:1}#chat,#rep,#tro,#mor{order:2;min-height:0}#bot{order:3}
+nav{order:4;border-bottom:0;border-top:1px solid var(--bd)}
+nav button{padding:11px 4px;font-size:13px;border-bottom:0;border-top:2px solid transparent}nav button.on{border-top-color:var(--pri)}
+#mor{flex:1;overflow-y:auto;padding:14px;display:none}
+.mas{padding:6px 12px;position:relative;overflow:hidden}#pig{width:72px;height:68px}
+form input[type=text]{font-size:16px}.ic{width:46px;height:46px}
+.seg button:disabled{opacity:.5}
+@media(min-width:900px){
+#app.on{display:grid;max-width:1180px;margin:0 auto;grid-template-columns:330px 1fr;grid-template-rows:auto auto 1fr auto;grid-template-areas:"hd hd" "nv ct" "ms ct" "ms bt";box-shadow:0 0 0 1px var(--bd)}
+header{grid-area:hd}nav{grid-area:nv;flex-direction:column;border-top:0;border-right:1px solid var(--bd)}
+nav button{text-align:left;padding:12px 18px;font-size:15px;border-top:0;border-left:3px solid transparent}nav button.on{border-left-color:var(--pri);border-top-color:transparent}
+.mas{grid-area:ms;flex-direction:column;text-align:center;padding:18px;border-right:1px solid var(--bd);justify-content:flex-start}
+#pig{width:190px;height:180px}.sp{width:100%}
+#chat,#rep,#tro,#mor{grid-area:ct;padding:20px 32px}#bot{grid-area:bt}.msg{max-width:70%}.kp b{font-size:17px}}
+body[data-t=dia] .mas{background:linear-gradient(180deg,#a9d3ff,#eaf4ff)}
+body[data-t=tarde] .mas{background:linear-gradient(180deg,#ffb27a,#ffe6cf)}
+body[data-t=noite] .mas{background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 85% 60%,#fff 0 1px,transparent 2px),linear-gradient(180deg,#0b1033,#27409a)}
+.mas::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:rgba(40,60,110,.25)}
+:root[data-c=verde]{--pri:#2fa86f;--btn:#1f8a5b;--me:color-mix(in srgb,#2fa86f 22%,var(--card))}
+:root[data-c=roxo]{--pri:#8a63e0;--btn:#6d45c8;--me:color-mix(in srgb,#8a63e0 22%,var(--card))}
+:root[data-c=rosa]{--pri:#e0568f;--btn:#c43d76;--me:color-mix(in srgb,#e0568f 22%,var(--card))}
+:root[data-c=verde] header{background:linear-gradient(135deg,#176b47,#3fbf86)}
+:root[data-c=roxo] header{background:linear-gradient(135deg,#4d2d9c,#8a63e0)}
+:root[data-c=rosa] header{background:linear-gradient(135deg,#a62b5f,#e0568f)}
+:root[data-fs=big] body{font-size:18px}
+:root[data-hc="1"]{--mut:color-mix(in srgb,var(--tx) 82%,var(--card));--bd:color-mix(in srgb,var(--tx) 38%,var(--card))}
+.priv .kp b,.priv .row>b,.priv .bar .t span:last-child,.priv .msg:not(.u),.priv #si,.priv svg text{filter:blur(6px);transition:filter .2s}
+.priv .msg:hover,.priv .kp b:hover,.priv .row>b:hover{filter:none}
+.bar .f{animation:gw .7s ease-out}@keyframes gw{from{width:0}}
+.tc:not(.lock){animation:gl 2.6s ease-in-out infinite}@keyframes gl{50%{box-shadow:0 0 14px var(--pri)}}
 </style></head><body>
 <div id="auth"><img id="lg" alt="" style="width:130px;display:block;margin:0 auto 4px"><h1 style="text-align:center">Porquinho</h1><p>Sua IA de finanças no chat. Dados salvos neste navegador.</p>
 <div class="card"><div class="tabs"><button id="tL" class="on">Entrar</button><button id="tC">Cadastrar</button></div>
@@ -96,12 +138,13 @@ header{background:linear-gradient(135deg,#1b3a8c,#3b6bd6);color:#fff;border:0}he
 <button class="btn" id="go">Entrar</button><div class="err" id="er"></div></div></div>
 
 <div id="app">
-<header><b id="hi">Porquinho</b><span id="hud"></span><button id="th" title="Tema">🌓</button><button id="out">Sair</button></header>
-<nav><button id="nC" class="on">💬 Chat</button><button id="nR">📊 Resumo</button><button id="nT">🏆 Troféus</button></nav>
-<div class="mas"><div id="pig" title="Faça cócegas!"></div><div class="sp"><span id="sl"></span><small id="si"></small></div></div>
+<header><b id="hi">Porquinho</b><span id="hud"></span><button id="pv" title="Modo discreto">👁️</button><button id="fb" title="Feedback">💬</button><button id="th" title="Tema">🌓</button><button id="out">Sair</button></header>
+<nav><button id="nC" class="on">💬 Chat</button><button id="nR">📊 Resumo</button><button id="nT">🏆 Troféus</button><button id="nM">⚙️ Mais</button></nav>
+<div class="mas"><div id="pig" title="Faça cócegas!"></div><div class="sp"><b id="mn" style="display:block;font-size:12px;color:var(--pri)"></b><span id="sl"></span><small id="si"></small></div></div>
 <div id="chat"></div>
 <div id="rep"></div>
 <div id="tro"></div>
+<div id="mor"></div>
 <div id="bot">
 <div class="chips" id="chips"></div>
 <form id="f"><button type="button" class="ic" id="ph" title="Enviar foto">📷</button><input type="file" id="fi" accept="image/*" hidden>
@@ -138,10 +181,10 @@ $("out").onclick=()=>{S.set("pq_session",null);location.reload()};
 function start(em,first){
  const U=S.get("pq_users")||{};user={email:em,name:U[em].name};
  D=S.get("pq_d_"+em)||{tx:[],limits:{},chat:[]};
- $("auth").style.display="none";$("app").style.display="flex";$("hi").textContent="Olá, "+user.name.split(" ")[0];
+ $("auth").style.display="none";$("app").classList.add("on");$("hi").textContent="Olá, "+user.name.split(" ")[0];
  $("chips").innerHTML=["resumo","hoje","limite mercado 500","ajuda"].map(c=>`<button type="button">${c}</button>`).join("");
  $("chips").onclick=e=>{if(e.target.tagName==="BUTTON"){$("tx").value=e.target.textContent;if(e.target.textContent.startsWith("limite"))$("tx").focus();else send()}};
- D=Object.assign({pts:0,streak:0,best:0,econ:0,blue:0,zero:0,voice:0,tro:{},rec:[],days:[]},D);$("chat").innerHTML="";D.chat.forEach(m=>draw(m));mascot(null,true);boot();
+ D=Object.assign({pts:0,streak:0,best:0,econ:0,blue:0,zero:0,voice:0,tro:{},rec:[],days:[],tpl:[],goals:[],set:{}},D);$("chat").innerHTML="";D.chat.forEach(m=>draw(m));mascot(null,true);boot();
  if(!D.chat.length)say("Oi, "+user.name.split(" ")[0]+"! Eu organizo suas finanças por aqui. 🪙\nMande um gasto como “uber 27 no pix”, “recebi 1500 salário”, um áudio ou a foto de um comprovante.\nDigite “ajuda” para ver tudo que sei fazer.");
  chat_scroll()}
 function save(){mascot();checkTro();S.set("pq_d_"+user.email,{...D,chat:D.chat.slice(-80)});hud();chips()}
@@ -204,9 +247,9 @@ $("mic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechReco
  if(rec){rec.stop();return}
  rec=new SR();rec.lang="pt-BR";rec.interimResults=false;$("mic").classList.add("rec");
  rec.onresult=e=>{const v=e.results[0][0].transcript;D.voice++;me("🎙️ "+v);handle(v)};
- rec.onstart=()=>mascot("Tô ouvindo… fala o gasto! 👂");
- rec.onerror=e=>{const c=e.error;say(c==="not-allowed"||c==="service-not-allowed"?"O navegador bloqueou o microfone para esta página. Libere a permissão (cadeado ao lado do endereço) ou abra o arquivo direto no Chrome. Enquanto isso, use o microfone do teclado do celular.":c==="no-speech"?"Não ouvi nada. Tente de novo, falando mais perto.":c==="network"?"O reconhecimento de voz do navegador precisa de internet. Offline, use o ditado do teclado.":c==="audio-capture"?"Não encontrei nenhum microfone.":"Erro no microfone ("+c+"). Use o ditado do teclado.");$("tx").focus()};
- rec.onend=()=>{rec=null;$("mic").classList.remove("rec")};try{rec.start()}catch(e){rec=null;$("mic").classList.remove("rec")}};
+ rec.onstart=()=>pose("worried",15000,"Tô ouvindo… fala o gasto!");
+ rec.onerror=e=>{const c=e.error,br=navigator.brave?" Seu navegador é o Brave, que bloqueia o reconhecimento de voz do Google: abra no Chrome ou no Edge.":"";micErr(c==="not-allowed"||c==="service-not-allowed"?"Não consegui usar o microfone: o navegador bloqueou a permissão ou o serviço de voz."+br+" No Windows, você também pode apertar Win+H para ditar no campo de texto.":c==="no-speech"?"Não ouvi nada. Tente de novo, falando mais perto.":c==="network"?"O reconhecimento de voz do navegador precisa de internet."+br:c==="audio-capture"?"Não encontrei nenhum microfone.":c==="aborted"?"":"Erro no microfone ("+c+"). Use o ditado do teclado (Win+H no Windows).");$("tx").focus()};
+ rec.onend=()=>{rec=null;tempUntil=0;$("pig").innerHTML=pigSVG(mood().m);$("mic").classList.remove("rec")};try{rec.start()}catch(e){rec=null;$("mic").classList.remove("rec")}};
 
 function show(v){$("nC").className=v==="c"?"on":"";$("nR").className=v==="r"?"on":"";$("chat").style.display=v==="c"?"block":"none";$("bot").style.display=v==="c"?"block":"none";$("rep").style.display=v==="r"?"block":"none";if(v==="r")report();else chat_scroll()}
 $("nC").onclick=()=>show("c");$("nR").onclick=()=>show("r");
@@ -277,34 +320,36 @@ function closeM(){$("md").style.display="none"}
 function confetti(){for(let i=0;i<28;i++){const s=document.createElement("span");s.className="cf";s.textContent=["🎉","🪙","⭐","✨","🏆"][i%5];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.7+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3300)}}
 function hud(){$("hud").textContent="🔥"+D.streak+" · ⭐"+D.pts+" · Nv "+(Math.floor(D.pts/100)+1)}
 function checkTro(){const n=[];T.forEach(([id,e,name,h,f])=>{if(!D.tro[id]&&f()){D.tro[id]=Date.now();pts(50);n.push([e,name])}});
- if(n.length){partyUntil=Date.now()+6000;setTimeout(()=>mascot(null,true),6200);confetti();mascot("🏆 Conquista: "+n.map(x=>x[1]).join(", ")+"!",true);
+ if(n.length){snd("tro");partyUntil=Date.now()+6000;setTimeout(()=>mascot(null,true),6200);confetti();mascot("🏆 Conquista: "+n.map(x=>x[1]).join(", ")+"!",true);
   modal('<div style="text-align:center"><div style="font-size:60px">'+n[0][0]+'</div><h2 style="margin:6px 0">Nova conquista!</h2><p>'+n.map(x=>esc(x[1])).join(" · ")+'<br><b>+'+50*n.length+' pontos</b></p><button class="btn" onclick="closeM()">Eba! 🎉</button></div>')}}
 function daily(){const now=new Date(),t=dk(now),y=dk(new Date(now.getTime()-864e5)),W=864e5;
  const cm=now.getFullYear()*12+now.getMonth();
  D.rec.forEach(r=>{while(r.last<cm){const n=r.last+1,d=new Date(Math.floor(n/12),n%12,r.day);if(d>now)break;r.last=n;D.tx.push({id:Date.now()+Math.random(),ts:d.getTime(),type:r.type,amt:r.amt,cat:r.cat,desc:r.desc+" 🔁",pay:r.pay,img:null})}});
  if(D.lastDay!==t){const was=D.lastDay===y;D.streak=was?D.streak+1:1;D.best=Math.max(D.best,D.streak);
   if(was&&D.zc!==y&&!D.tx.some(x=>x.type==="out"&&dk(new Date(x.ts))===y)){D.zero++;D.zc=y;pts(15)}
-  D.lastDay=t;D.days=[...D.days.slice(-60),t];pts(10);
+  D.lastDay=t;D.days=[...D.days.slice(-60),t];pts(10);const bau=5+Math.floor(Math.random()*21);pts(bau);
   const ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)).getTime();
   const o=(a,b)=>D.tx.filter(x=>x.type==="out"&&x.ts>=a&&x.ts<b).reduce((s,x)=>s+x.amt,0);
   if(D.wkc!==ws){D.wkc=ws;const a=o(ws-7*W,ws),b=o(ws-14*W,ws-7*W);if(b>0&&a<b){D.econ++;pts(30)}}
   const pm=new Date(now.getFullYear(),now.getMonth()-1,1).getTime(),c0=new Date(now.getFullYear(),now.getMonth(),1).getTime();
   if(D.mc!==c0){D.mc=c0;const m=o(pm,c0);if(D.limits.total&&m>0&&m<=D.limits.total){D.blue++;pts(100)}}
   let extra="";if(D.streak%7===0){pts(70);extra=" 🎁 Bônus de semana seguida: +70!"}
-  toast("☀️ Check-in: +10 pontos · "+D.streak+" dia(s) seguidos!"+extra)}
+  toast("☀️ Check-in: +10 pontos · "+D.streak+" dia(s) seguidos!"+extra+" Baú do dia: +"+bau)}
  save()}
-function chips(){const rc=[...new Set(D.tx.filter(t=>t.type==="out").slice(-12).reverse().map(t=>t.desc.replace(/ \(\d+\/\d+\)| 🔁/g,"")))].slice(0,3);
+function chips(){const rc=[...new Set(D.tx.filter(t=>t.type==="out").slice(-12).reverse().map(t=>t.desc.replace(/ \(\d+\/\d+\)| 🔁/g,"")).filter(d=>d&&d!=="sem descrição"))].slice(0,3);
  $("chips").innerHTML=[...rc.map(c=>"↻ "+c),"🛒 mercado","🚗 uber","🍔 ifood","💊 farmácia","💰 recebi","resumo","hoje"].map(c=>"<button type=\"button\">"+esc(c)+"</button>").join("");
  $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=b.textContent;if(c==="resumo"||c==="hoje"){$("tx").value=c;send()}else{$("tx").value=c.replace(/^\S+\s/,"")+" ";$("tx").focus()}}}
-function boot(){hud();chips();daily();if(!D.onb){D.onb=1;onboard()}}
-function onboard(){modal('<div style="text-align:center"><img alt="" style="width:120px" src="'+PIG.ok+'"></div><h3 style="text-align:center;margin:4px 0">Vamos configurar, '+esc(user.name.split(" ")[0])+'?</h3><p style="color:var(--mut);text-align:center;margin-top:0">Assim eu sei quando ficar feliz ou bravo com seus gastos.</p><label>Quanto você recebe por mês? (opcional)</label><input type="text" id="o1" inputmode="decimal" placeholder="Ex.: 2500"><label>Limite de gastos por mês (opcional)</label><input type="text" id="o2" inputmode="decimal" placeholder="Ex.: 2000"><button class="btn" id="o3">Começar 🚀</button><button class="btn" style="background:none;color:var(--mut)" onclick="closeM()">Pular por agora</button>');
+function boot(){applySet();hud();chips();daily();fechamento();if(!D.onb){D.onb=1;onboard()}else if(!D.tour)tour(0);
+ const h=new Date().getHours();document.body.dataset.t=h>=6&&h<16?"dia":h>=16&&h<19?"tarde":"noite";
+ setTimeout(()=>{const w=new Date(),td=D.tx.some(t=>dk(new Date(t.ts))===dk(w));mascot(w.getHours()>=18&&!td?"Teve algum gasto hoje? Me conta!":w.getDay()===5?"Sextou! Bora gastar com cuidado.":w.getDate()===1?"Mês novo, cofrinho novo!":w.getDate()>=28?"Fim de mês chegando… segura as moedas.":null,true)},1800)}
+function onboard(){modal('<div style="text-align:center"><img alt="" style="width:120px" src="'+PIG.ok+'"></div><h3 style="text-align:center;margin:4px 0">Vamos configurar, '+esc(user.name.split(" ")[0])+'?</h3><p style="color:var(--mut);text-align:center;margin-top:0">Assim eu sei quando ficar feliz ou bravo com seus gastos.</p><label>Quanto você recebe por mês? (opcional)</label><input type="text" id="o1" inputmode="decimal" placeholder="Ex.: 2500"><label>Limite de gastos por mês (opcional)</label><input type="text" id="o2" inputmode="decimal" placeholder="Ex.: 2000"><button class="btn" id="o3">Começar 🚀</button><button class="btn" style="background:none;color:var(--mut)" onclick="tour(0)">Pular por agora</button>');
  $("o3").onclick=()=>{const r=parseAmt($("o1").value),l=parseAmt($("o2").value),n=new Date();
   if(r){D.tx.push({id:Date.now(),ts:n.getTime(),type:"in",amt:r.n,cat:"entrada",desc:"Renda mensal",pay:"",img:null});D.rec.push({desc:"Renda mensal",amt:r.n,cat:"entrada",pay:"",type:"in",day:Math.min(n.getDate(),28),last:n.getFullYear()*12+n.getMonth()})}
-  if(l)D.limits.total=l.n;pts(20);save();closeM();say("Tudo configurado! Agora é só me contar seus gastos. 🪙")}}
+  if(l)D.limits.total=l.n;pts(20);save();tour(0);say("Tudo configurado! Agora é só me contar seus gastos. 🪙")}}
 
 function register(text,img){
  let off=0,inst=1,rc=false;
- text=text.replace(/\banteontem\b/i,()=>(off=-2,"")).replace(/\bontem\b/i,()=>(off=-1,"")).replace(/\bsemana passada\b/i,()=>(off=-7,""))
+ text=text.replace(/(\d+(?:[.,]\d+)?)\s*(?:mil|k)\b/i,(m,n)=>String(Math.round(parseFloat(n.replace(",","."))*1000))).replace(/\b([a-zà-ú]+) mil\b/i,(m,a)=>NW[a]&&a!=="mil"?String(NW[a]*1000):m).replace(/\banteontem\b/i,()=>(off=-2,"")).replace(/\bontem\b/i,()=>(off=-1,"")).replace(/\bsemana passada\b/i,()=>(off=-7,""))
  .replace(/\b(todo m[eê]s|mensalmente|mensal)\b/i,()=>(rc=true,"")).replace(/\b(?:em\s+)?(\d{1,2})\s*(?:x|vezes|parcelas)\b/i,(m,n)=>(inst=Math.max(1,+n),""))
  .replace(/\b([a-zà-ú]+) e ([a-zà-ú]+) reais\b/i,(m,a,b)=>NW[a]&&NW[b]?(NW[a]+NW[b])+" reais":m).replace(/\b([a-zà-ú]+) reais\b/i,(m,a)=>NW[a]?NW[a]+" reais":m);
  const a=parseAmt(text);if(!a)return false;
@@ -322,7 +367,7 @@ function register(text,img){
    if(p>=1)al.push("🚨 Você estourou o limite "+(k==="total"?"geral":"de "+k)+": "+brl(v)+" de "+brl(lim)+" no mês.");
    else if(p>=.8)al.push("⚠️ Atenção: "+Math.round(p*100)+"% do limite "+(k==="total"?"geral":"de "+k)+" ("+brl(v)+" de "+brl(lim)+").")});
   if(al.length)r+="\n\n"+al.join("\n")}
- say(r);mascot(type==="in"?"Dinheirinho entrando! 🤑":REA[mood().m]);
+ say(r);mascot(type==="in"?"Dinheirinho entrando! 🤑":REA[mood().m]);coin(type==="out");
  toast("Registrado · +5 pontos","Desfazer",()=>{D.tx=D.tx.filter(x=>!ids.includes(x.id));if(rid)D.rec=D.rec.filter(x=>x!==rid);pts(-5);save();say("Desfeito! ↩️")});
  return true}
 
@@ -342,7 +387,7 @@ function report(){const list=inR(mode,cur).sort((a,b)=>b.ts-a.ts),s=sums(list),p
  if(mode==="y"){const mo={};list.filter(t=>t.type==="out").forEach(t=>{const k=MES[new Date(t.ts).getMonth()];mo[k]=(mo[k]||0)+t.amt});if(s.out)h+="<h3>Gastos por mês</h3>"+bars(mo,Math.max(...Object.values(mo)))}
  if(s.out)h+='<h3>Para onde foi</h3><div class="card">'+donut(s.cat,s.out)+"</div><h3>Categorias"+(mode==="m"?" e limites":"")+"</h3>"+bars(s.cat,s.out,mode==="m"?D.limits:null);
  if(mode==="m"&&D.limits.total)h+="<h3>Limite geral</h3>"+bars({"total gasto":s.out},1,{"total gasto":D.limits.total});
- h+='<h3>Lançamentos <small style="text-transform:none">(toque para editar)</small></h3><input type="text" id="q" placeholder="🔎 Buscar lançamentos" value="'+esc(q)+'">'+(fl.length?fl.map(t=>'<div class="row" data-id="'+t.id+'" style="cursor:pointer">'+(t.img?'<img src="'+t.img+'" width="38" height="38" style="border-radius:8px;object-fit:cover" alt="Comprovante">':"")+'<div class="d"><b>'+esc(t.desc)+"</b><small>"+esc(t.cat)+(t.pay?" · "+esc(t.pay):"")+" · "+new Date(t.ts).toLocaleDateString("pt-BR")+'</small></div><b class="'+(t.type==="in"?"in":"out")+'">'+(t.type==="in"?"+":"−")+brl(t.amt)+'</b><button data-del="'+t.id+'" title="Apagar">✕</button></div>').join(""):'<div class="empty">Nenhum lançamento aqui.</div>');
+ h+='<h3>Lançamentos <small style="text-transform:none">(toque para editar)</small></h3><input type="text" id="q" placeholder="🔎 Buscar lançamentos" value="'+esc(q)+'">'+(fl.length?fl.map(t=>'<div class="row" data-id="'+t.id+'" style="cursor:pointer">'+(t.img?'<img src="'+t.img+'" width="38" height="38" style="border-radius:8px;object-fit:cover" alt="Comprovante">':"")+'<div class="d"><b>'+esc(t.desc)+"</b><small>"+esc(t.cat)+(t.pay?" · "+esc(t.pay):"")+" · "+new Date(t.ts).toLocaleDateString("pt-BR")+'</small></div><b class="'+(t.type==="in"?"in":"out")+'">'+(t.type==="in"?"+":"−")+brl(t.amt)+'</b><button data-del="'+t.id+'" title="Apagar">✕</button></div>').join(""):'<div class="empty"><img alt="" src="'+PIG.idle+'" width="90"><br>Nada por aqui ainda… me conta um gasto!</div>');
  $("rep").innerHTML=h;$("q").oninput=e=>{q=e.target.value;const c=e.target.selectionStart;report();const i=$("q");i.focus();i.setSelectionRange(c,c)}}
 $("rep").addEventListener("click",e=>{const d=e.target.closest("[data-del]");
  if(d){const t=D.tx.find(x=>String(x.id)===d.dataset.del);D.tx=D.tx.filter(x=>x!==t);save();report();toast("Lançamento apagado","Desfazer",()=>{D.tx.push(t);save();report()});return}
@@ -350,7 +395,7 @@ $("rep").addEventListener("click",e=>{const d=e.target.closest("[data-del]");
 
 function trophies(){const lv=Math.floor(D.pts/100)+1,pc=D.pts%100,now=new Date(),ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
  const wk=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map((n,i)=>{const d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i),on=D.days.includes(dk(d));return '<span class="'+(on?"on":"")+'"><b>'+(on?"✓":"")+"</b>"+n+"</span>"}).join("");
- $("tro").innerHTML='<div class="card" style="text-align:center"><div style="font-size:13px;color:var(--mut)">Nível</div><div style="font-size:36px;font-weight:800">'+lv+'</div><div class="xp"><i style="width:'+pc+'%"></i></div><small style="color:var(--mut)">'+D.pts+" pontos · faltam "+(100-pc)+" para o nível "+(lv+1)+'</small></div><div class="kp" style="margin-top:12px"><div><small>Sequência</small><b>🔥 '+D.streak+'</b></div><div><small>Recorde</small><b>🏅 '+D.best+'</b></div><div><small>Troféus</small><b>🏆 '+Object.keys(D.tro).length+"/"+T.length+'</b></div></div><h3>Esta semana</h3><div class="wk">'+wk+'</div><h3>Conquistas</h3><div class="tg">'+T.map(([id,e,n,h])=>'<div class="tc '+(D.tro[id]?"":"lock")+'"><div class="e">'+(D.tro[id]?e:"🔒")+"</div><b>"+esc(n)+'</b><small style="display:block;color:var(--mut)">'+esc(h)+"</small>"+(D.tro[id]?'<small style="color:var(--pri)">'+new Date(D.tro[id]).toLocaleDateString("pt-BR")+"</small>":"")+"</div>").join("")+'</div><p class="empty">Pontos: check-in diário +10 · cada lançamento +5 · troféu +50</p>'}
+ $("tro").innerHTML='<div class="card" style="text-align:center"><div style="font-size:13px;color:var(--mut)">Nível</div><div style="font-size:36px;font-weight:800">'+lv+'</div><div class="xp"><i style="width:'+pc+'%"></i></div><small style="color:var(--mut)">'+D.pts+" pontos · faltam "+(100-pc)+" para o nível "+(lv+1)+'</small></div><div class="kp" style="margin-top:12px"><div><small>Sequência</small><b>🔥 '+D.streak+'</b></div><div><small>Recorde</small><b>🏅 '+D.best+'</b></div><div><small>Troféus</small><b>🏆 '+Object.keys(D.tro).length+"/"+T.length+'</b></div></div><h3>Esta semana</h3><div class="wk">'+wk+'</div><h3>Conquistas</h3><div class="tg">'+T.map(([id,e,n,h])=>'<div class="tc '+(D.tro[id]?"":"lock")+'"><div class="e">'+(D.tro[id]?e:"🔒")+"</div><b>"+(HID.has(id)&&!D.tro[id]?"???":esc(n))+'</b><small style="display:block;color:var(--mut)">'+(HID.has(id)&&!D.tro[id]?"Conquista secreta":esc(h))+"</small>"+(D.tro[id]?"":prg(id))+(D.tro[id]?'<small style="color:var(--pri)">'+new Date(D.tro[id]).toLocaleDateString("pt-BR")+"</small>":"")+"</div>").join("")+'</div><p class="empty">Pontos: check-in diário +10 · cada lançamento +5 · troféu +50</p>'}
 function show(v){["C","R","T"].forEach(k=>$("n"+k).className=k.toLowerCase()===v?"on":"");
  $("chat").style.display=v==="c"?"block":"none";$("bot").style.display=v==="c"?"block":"none";$("rep").style.display=v==="r"?"block":"none";$("tro").style.display=v==="t"?"block":"none";
  if(v==="r")report();else if(v==="t")trophies();else chat_scroll()}
@@ -363,5 +408,102 @@ let partyUntil=0;const PW={worried:"💦",angry:"💢",sad:"💧"};
 function pigSVG(m){const k=Date.now()<partyUntil?"party":m,src=PIG[k==="sad"?"angry":k]||PIG.ok,f=k==="sad"?"grayscale(.55) brightness(.92)":k==="angry"?"drop-shadow(0 0 7px #ff5a40)":"";
  return '<span class="pw"><img alt="Cofrinho" src="'+src+'"'+(f?' style="filter:'+f+'"':"")+'>'+(PW[k]?"<i>"+PW[k]+"</i>":"")+"</span>"}
 $("lg").src=PIG.ok;
+/* ===== v4: mascote interativo, sprites originais ===== */
+let tempPose=null,tempUntil=0,pokes=[],sleepT=null,asleep=false,tw=null;
+function pigSVG(m){const k=Date.now()<partyUntil?"party":Date.now()<tempUntil?tempPose:m;
+ return '<span class="pw"><img alt="Cofrinho" src="'+(PIG[k==="sad"?"angry":k]||PIG.ok)+'"></span>'}
+function typeTo(el,t){clearInterval(tw);const a=Array.from(t);let i=0;el.textContent="";tw=setInterval(()=>{el.textContent=a.slice(0,++i).join("");if(i>=a.length)clearInterval(tw)},18)}
+function mascot(line,force){if(!D)return;const r=mood();$("si").textContent=r.info||"";
+ if(r.m!==lastMood||force||line){lastMood=r.m;$("pig").innerHTML=pigSVG(r.m);const L=LN[r.m];typeTo($("sl"),line||L[Math.floor(Math.random()*L.length)]);
+  const k=Date.now()<partyUntil?"party":Date.now()<tempUntil?tempPose:r.m;
+  $("pig").firstChild.style.animation=(k==="angry"?"shk":k==="sad"?"drp":k==="happy"||k==="party"?"hop":"wob")+" .7s 2"}}
+function pose(k,ms,line){tempPose=k;tempUntil=Date.now()+ms;mascot(line,true);setTimeout(()=>{if(Date.now()>=tempUntil&&!asleep)$("pig").innerHTML=pigSVG(mood().m)},ms+60)}
+function coin(up){snd("coin");const c=document.createElement("div");c.className="coin"+(up?" up":"");c.textContent="$";$("pig").appendChild(c);setTimeout(()=>c.remove(),900)}
+const POKES=[["happy","Hihi, cócegas!"],["party","Eba! Tem moedinha pra mim?"],["ok","Tô aqui, pode falar!"],["worried","Ei, assim derrubo as moedas!"]];
+$("pig").onclick=()=>{D.pk=(D.pk||0)+1;const n=Date.now();pokes=pokes.filter(t=>n-t<8000);pokes.push(n);
+ if(pokes.length>=6){pokes=[];pose("angry",3500,"Chega de cutucar! Vai registrar um gasto!")}
+ else{const p=POKES[Math.floor(Math.random()*POKES.length)];pose(p[0],2200,p[1])}};
+function act(){if(asleep){asleep=false;tempUntil=0;mascot("Opa, acordei!",true)}clearTimeout(sleepT);
+ sleepT=setTimeout(()=>{if(!D)return;asleep=true;tempPose="idle";tempUntil=Date.now()+36e5;mascot("Zzz… me acorda quando tiver gasto.",true)},45000)}
+["pointerdown","keydown"].forEach(e=>document.addEventListener(e,act,true));
+let had=false;$("tx").addEventListener("input",e=>{const h=e.target.value.length>0;if(h&&!had&&!asleep)pose("ok",1800,"Tô anotando…");had=h});
+function micErr(m){if(!m)return;const l=D.chat[D.chat.length-1];if(l&&l.r==="b"&&l.t===m){toast("Microfone indisponível neste navegador");return}say(m)}
+/* ===== v5: responsivo, extras, metas, ajustes ===== */
+const HID=new Set(["coruja","mad","cut"]);
+T.push(["meta","🌈","Sonhador","Complete uma meta de poupança",()=>D.goals.some(g=>g.s>=g.t)],["coruja","🦉","Coruja","Registre algo de madrugada",()=>D.owl>0],["mad","🌅","Madrugador","Registre algo ao amanhecer",()=>D.dawn>0],["cut","👆","Cutucador","Cutuque o cofrinho 20 vezes",()=>D.pk>=20]);
+const PRG={t10:[()=>D.tx.length,10],t50:[()=>D.tx.length,50],t100:[()=>D.tx.length,100],s3:[()=>D.streak,3],s7:[()=>D.streak,7],s30:[()=>D.streak,30],cats:[()=>new Set(D.tx.map(t=>t.cat)).size,5]};
+const prg=id=>PRG[id]?'<small style="color:var(--pri)">'+Math.min(PRG[id][0](),PRG[id][1])+"/"+PRG[id][1]+"</small>":"";
+let AC=null;
+function snd(k){if(!D||D.set.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const n=AC.currentTime;(k==="tro"?[[523,0],[659,.12],[784,.24],[1047,.36]]:[[988,0],[1319,.09]]).forEach(([f,t])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,n+t);g.gain.exponentialRampToValueAtTime(.15,n+t+.02);g.gain.exponentialRampToValueAtTime(.0001,n+t+.25);o.connect(g);g.connect(AC.destination);o.start(n+t);o.stop(n+t+.3)})}catch(e){}}
+function applySet(){const r=document.documentElement,s=D.set;r.dataset.c=s.c||"azul";r.dataset.fs=s.fs?"big":"";r.dataset.hc=s.hc?"1":"";document.body.classList.toggle("priv",!!s.priv);$("mn").textContent=s.mname||""}
+function calc(s){return s.replace(/\d+(?:[.,]\d+)?(?:\s*[+\-*\/]\s*\d+(?:[.,]\d+)?)+/,m=>{const t=m.replace(/\s+/g,"").match(/\d+(?:[.,]\d+)?|[+\-*\/]/g).map(x=>/\d/.test(x)?parseFloat(x.replace(",",".")):x);
+ for(const ops of [["*","/"],["+","-"]])for(let i=1;i<t.length;){if(ops.includes(t[i])){const a=t[i-1],b=t[i+1];t.splice(i-1,3,t[i]==="*"?a*b:t[i]==="/"?a/b:t[i]==="+"?a+b:a-b)}else i+=2}
+ return isFinite(t[0])?String(+t[0].toFixed(2)).replace(".",","):m})}
+function split(s){const m=s.match(/\b(?:dividid[oa]|rachad[oa]|dividi|rachei)\s+(?:em|por|com|entre)\s+(\d+)/i);if(!m)return s;s=s.replace(m[0],"");const a=parseAmt(s);return a&&+m[1]>1?s.replace(a.raw,String(+(a.n/m[1]).toFixed(2)).replace(".",","))+" (sua parte)":s}
+function askCat(t){$("chips").innerHTML='<b style="font-size:13px;align-self:center;white-space:nowrap">Categoria?</b>'+[...Object.keys(CATS),"outros"].map(c=>'<button type="button" data-k="'+c+'">'+c+"</button>").join("");
+ $("chips").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;t.cat=b.dataset.k;save();say("Beleza, movi para "+t.cat+".");chips()}}
+const _reg=register;
+register=function(text,img){text=split(calc(text));const n0=D.tx.length,ok=_reg(text,img);if(!ok)return false;
+ const hr=new Date().getHours();if(hr<5)D.owl=(D.owl||0)+1;else if(hr<7)D.dawn=(D.dawn||0)+1;save();
+ const t=D.tx[n0];if(t&&t.type==="out"){const o=D.tx.slice(0,n0).filter(x=>x.type==="out"),avg=o.length?o.reduce((s,x)=>s+x.amt,0)/o.length:0;
+  if(t.amt>=5000||(o.length>=5&&t.amt>avg*8&&t.amt>300)){pose("worried",3000,"Eita, esse valor é alto!");say("🤔 "+brl(t.amt)+" é bem mais que o seu normal. Foi isso mesmo? Se errou, toque em Desfazer ou digite “desfazer”.")}
+  if(t.cat==="outros")askCat(t)}return true};
+function chips(){const rc=[...new Set(D.tx.filter(t=>t.type==="out").slice(-12).reverse().map(t=>t.desc.replace(/ \(\d+\/\d+\)| 🔁/g,"")).filter(d=>d&&d!=="sem descrição"))].slice(0,3);
+ $("chips").innerHTML=[...(D.tx.length?[]:["▶ uber 27 no pix","▶ recebi 2000 salário","▶ mercado 85,90"]),...D.tpl.map(x=>"⭐ "+x),...rc.map(c=>"↻ "+c),"🛒 mercado","🚗 uber","🍔 ifood","💊 farmácia","💰 recebi","resumo","hoje"].map(c=>'<button type="button">'+esc(c)+"</button>").join("");
+ $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=b.textContent;if(c==="resumo"||c==="hoje"){$("tx").value=c;send()}else if(c[0]==="▶"||c[0]==="⭐"){$("tx").value=c.replace(/^\S+\s/,"");send()}else{$("tx").value=c.replace(/^\S+\s/,"")+" ";$("tx").focus()}}}
+function insight(){const now=new Date(),s=sums(inR("m",now)),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),d=now.getDate(),left=dim-d+1,base=D.limits.total||s.in;let r="";
+ if(base){const rest=base-s.out;r+=rest>=0?"Você ainda pode gastar "+brl(rest)+" no mês, cerca de "+brl(rest/left)+" por dia até o fim.":"Você já passou "+brl(-rest)+" do "+(D.limits.total?"limite":"que entrou")+" neste mês."}else r+="Defina um limite (“limite geral 3000”) para eu calcular quanto sobra por dia.";
+ if(s.out&&d>=3){const f=s.out/d*dim;r+="\nNesse ritmo você fecha o mês com "+brl(f)+" em gastos"+(base?(f>base?", acima do previsto.":", dentro do previsto."):".")}return r}
+const _h=handle;
+handle=function(raw,img){if(img)return _h(raw,img);const l=raw.trim().toLowerCase().replace(/[?!.]/g,""),now=new Date();let m;
+ if(m=raw.trim().match(/^modelo\s+(.+)$/i)){if(!parseAmt(m[1]))return say("Use assim: “modelo café 12”.");D.tpl.push(m[1].trim());save();return say("Modelo salvo! Ele aparece nos atalhos acima do chat.")}
+ if(m=l.match(/^quanto (?:eu )?(?:gastei|gasto) (?:com|em|de|no|na) (.+?)(?: (?:esse|este|neste|nesse|no) m[eê]s)?$/)){const k=m[1].trim(),s=inR("m",now).filter(t=>t.type==="out"&&(t.cat+" "+t.desc).toLowerCase().includes(k));return say("Neste mês você gastou "+brl(s.reduce((a,t)=>a+t.amt,0))+" com "+k+" ("+s.length+" lançamento(s)).")}
+ if(/^(qual )?(meu )?maior gasto/.test(l)){const o=inR("m",now).filter(t=>t.type==="out").sort((a,b)=>b.amt-a.amt)[0];return say(o?"Seu maior gasto do mês: "+o.desc+", "+brl(o.amt)+" ("+o.cat+").":"Ainda sem gastos neste mês.")}
+ if(/^(quanto )?(eu )?(ainda )?(posso|sobra)|^saldo|previs/.test(l))return say(insight());
+ return _h(raw,img)};
+function evo(){const now=new Date(),y=cur.getFullYear(),mo=cur.getMonth(),dim=new Date(y,mo+1,0).getDate(),cut=(y===now.getFullYear()&&mo===now.getMonth())?now.getDate():dim,per=Array(dim+1).fill(0);
+ inR("m",cur).filter(t=>t.type==="out").forEach(t=>per[new Date(t.ts).getDate()]+=t.amt);let c=0;const p=[];for(let d=1;d<=cut;d++){c+=per[d];p.push(c)}
+ const b=D.limits.total||0,mx=Math.max(c,b,1),X=d=>10+(d-1)/Math.max(1,dim-1)*280,Y=v=>110-v/mx*100;
+ return '<h3>Evolução do mês</h3><div class="card"><svg viewBox="0 0 300 120" style="width:100%"><line x1="10" y1="110" x2="290" y2="110" stroke="var(--bd)"/>'+(b?'<line x1="10" y1="110" x2="290" y2="'+Y(b)+'" stroke="var(--amb)" stroke-dasharray="4 3"/>':"")+'<polyline fill="none" stroke="var(--pri)" stroke-width="2.5" points="'+p.map((v,i)=>X(i+1)+","+Y(v)).join(" ")+'"/></svg><small style="color:var(--mut)">'+(b?"Tracejado: ritmo ideal do limite geral.":"Gasto acumulado dia a dia.")+"</small></div>"}
+function wkd(list){const n=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],v=Array(7).fill(0);list.filter(t=>t.type==="out").forEach(t=>v[new Date(t.ts).getDay()]+=t.amt);const mx=Math.max(...v,1);
+ return '<h3>Por dia da semana</h3><div class="card" style="display:flex;gap:6px;align-items:flex-end;height:110px">'+v.map((x,i)=>'<div style="flex:1;text-align:center;font-size:11px"><div style="height:'+Math.round(x/mx*70)+'px;background:var(--pri);border-radius:6px 6px 0 0;min-height:2px"></div>'+n[i]+"</div>").join("")+"</div>"}
+const _rep=report;
+report=function(){_rep();const k=$("rep").querySelector(".kp");if(!k)return;const list=inR(mode,cur),s=sums(list),now=new Date();let h="";
+ if(mode==="m"){if(cur.getMonth()===now.getMonth()&&cur.getFullYear()===now.getFullYear())h+='<div class="card" style="white-space:pre-wrap;margin-bottom:10px">💡 '+esc(insight())+"</div>";
+  const top=Object.entries(s.cat).sort((a,b)=>b[1]-a[1])[0];if(top&&s.out)h+='<div class="card" style="margin-bottom:10px">⚖️ <b>'+esc(top[0])+"</b> pesa "+Math.round(top[1]/s.out*100)+"% dos seus gastos: cerca de "+brl(top[1]/4.3)+" por semana.</div>";h+=evo()}
+ if(mode!=="d"&&s.out)h+=wkd(list);k.insertAdjacentHTML("afterend",h)};
+function fechamento(){const now=new Date(),c0=new Date(now.getFullYear(),now.getMonth(),1);if(D.fc===c0.getTime())return;D.fc=c0.getTime();const pm=new Date(now.getFullYear(),now.getMonth()-1,1),l=D.tx.filter(t=>t.ts>=pm.getTime()&&t.ts<c0.getTime());if(!l.length)return;
+ const s=sums(l),top=Object.entries(s.cat).sort((a,b)=>b[1]-a[1])[0],good=s.out<=s.in||(D.limits.total&&s.out<=D.limits.total);
+ modal('<div style="text-align:center"><img alt="" src="'+PIG[good?"party":"worried"]+'" style="width:110px"><h3 style="margin:4px 0">Fechamento de '+MES[pm.getMonth()]+'</h3></div><div class="kp"><div><small>Entradas</small><b class="in">'+brl(s.in)+'</b></div><div><small>Saídas</small><b class="out">'+brl(s.out)+'</b></div><div><small>Saldo</small><b>'+brl(s.in-s.out)+"</b></div></div>"+(top?"<p>Mais pesou: <b>"+esc(top[0])+"</b> ("+brl(top[1])+").</p>":"")+'<button class="btn" onclick="closeM()">Ver o novo mês</button>')}
+function tour(i){if(i>=3){D.tour=1;save();return closeM()}
+ const X=[["ok","Aqui a gente conversa","Digite gastos como “uber 27 no pix” ou “recebi 2000”. Eu anoto tudo!"],["worried","Foto e voz também","Toque em 📷 para anexar um comprovante e em 🎙️ para falar (funciona no Chrome e no Edge)."],["party","Ganhe troféus","Entre todo dia, registre seus gastos e economize para subir de nível e liberar cores novas."]][i];
+ modal('<div style="text-align:center"><img alt="" src="'+PIG[X[0]]+'" style="width:120px"><h3 style="margin:6px 0">'+X[1]+'</h3><p style="color:var(--mut)">'+X[2]+'</p><div style="color:var(--mut);font-size:12px">'+(i+1)+' / 3</div><button class="btn" id="tn">'+(i<2?"Próximo":"Começar!")+"</button></div>");$("tn").onclick=()=>tour(i+1)}
+const FB_WA="";/* coloque seu WhatsApp com DDI, ex.: 5582999999999 */
+function feedback(){modal('<h3 style="margin-top:0">Sua opinião</h3><div id="stars" style="font-size:32px;text-align:center;letter-spacing:6px;cursor:pointer">'+[1,2,3,4,5].map(i=>'<span data-s="'+i+'">☆</span>').join("")+'</div><label>O que achou? O que melhorar?</label><textarea id="ft" rows="4" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)"></textarea><button class="btn" id="fs">Enviar</button><button class="btn" style="background:none;color:var(--mut)" onclick="closeM()">Cancelar</button>');
+ let n=0;$("stars").onclick=e=>{const s=e.target.dataset.s;if(!s)return;n=+s;[...$("stars").children].forEach((x,i)=>x.textContent=i<n?"★":"☆")};
+ $("fs").onclick=()=>{const m="Feedback Porquinho ("+n+"/5): "+$("ft").value;if(FB_WA)window.open("https://wa.me/"+FB_WA+"?text="+encodeURIComponent(m));else{try{navigator.clipboard.writeText(m)}catch(e){}toast("Feedback copiado! Cole no WhatsApp ou e-mail de quem te enviou o link.")}pts(10);save();closeM()}}
+function goalNew(){modal('<h3 style="margin-top:0">Nova meta</h3><label>Nome</label><input type="text" id="g1" placeholder="Ex.: Viagem"><label>Valor da meta (R$)</label><input type="text" id="g2" inputmode="decimal"><button class="btn" id="g3">Criar</button>');
+ $("g3").onclick=()=>{const a=parseAmt($("g2").value),n=$("g1").value.trim();if(!a||!n)return;D.goals.push({n,t:a.n,s:0});pts(10);save();closeM();more()}}
+function goalAdd(i){const g=D.goals[i];modal('<h3 style="margin-top:0">Guardar em “'+esc(g.n)+'”</h3><label>Quanto? (R$)</label><input type="text" id="g4" inputmode="decimal"><button class="btn" id="g5">Guardar</button>');
+ $("g5").onclick=()=>{const a=parseAmt($("g4").value);if(!a)return;const was=g.s>=g.t;g.s+=a.n;pts(10);closeM();save();more();coin(false);if(!was&&g.s>=g.t)say("Meta “"+g.n+"” completa! 🎉")}}
+const THM=[["azul",1],["verde",2],["roxo",3],["rosa",5]];
+function more(){const lv=Math.floor(D.pts/100)+1,s=D.set;
+ $("mor").innerHTML='<h3 style="margin-top:0">Metas de poupança</h3>'+(D.goals.length?D.goals.map((g,i)=>'<div class="card" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(g.n)+"</b><span>"+brl(g.s)+" / "+brl(g.t)+'</span></div><div class="xp"><i style="width:'+Math.min(100,g.s/g.t*100)+'%"></i></div><button data-a="gadd" data-i="'+i+'">+ Guardar</button> <button data-a="gdel" data-i="'+i+'">✕</button></div>').join(""):'<div class="empty">Nenhuma meta ainda.</div>')+'<button class="btn" data-a="gnew">+ Nova meta</button>'
+ +"<h3>Modelos rápidos</h3>"+(D.tpl.length?D.tpl.map((x,i)=>'<div class="row"><div class="d">'+esc(x)+'</div><button data-a="tdel" data-i="'+i+'">✕</button></div>').join(""):'<div class="empty">Digite no chat: “modelo café 12”.</div>')
+ +'<h3>Ajustes</h3><div class="card"><label>Nome do mascote</label><input type="text" id="mnn" value="'+esc(s.mname||"")+'" maxlength="16" placeholder="Ex.: Moedinha"><label>Cor do app (libera com o nível)</label><div class="seg">'+THM.map(([c,n])=>'<button data-a="col" data-c="'+c+'" class="'+((s.c||"azul")===c?"on":"")+'" '+(lv<n?"disabled":"")+">"+(lv<n?"🔒 Nv "+n:c)+"</button>").join("")+"</div>"
+ +[["fs","Letra grande"],["hc","Alto contraste"],["mute","Sons desligados"],["priv","Modo discreto (borra os valores)"]].map(([k,n])=>'<label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-a="tg" data-k="'+k+'" '+(s[k]?"checked":"")+' style="width:auto"> '+n+"</label>").join("")+'</div><button class="btn" data-a="fb">Dar feedback</button><p class="empty" style="font-size:12px">Protótipo: seus dados ficam só neste navegador.<br>Atalhos: / digitar · Alt+1 a 4 abas · Ctrl+Z desfazer · ← → período</p>'}
+$("mor").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,i=+b.dataset.i,s=D.set;
+ if(a==="gnew")goalNew();else if(a==="gadd")goalAdd(i);else if(a==="gdel"){D.goals.splice(i,1);save();more()}else if(a==="tdel"){D.tpl.splice(i,1);save();more()}
+ else if(a==="col"){s.c=b.dataset.c;applySet();save();more()}else if(a==="tg"){s[b.dataset.k]=b.checked?1:0;applySet();save()}else if(a==="fb")feedback()});
+$("mor").addEventListener("input",e=>{if(e.target.id==="mnn"){D.set.mname=e.target.value;applySet();save()}});
+function show(v){[["C","c"],["R","r"],["T","t"],["M","m"]].forEach(([K,k])=>$("n"+K).className=k===v?"on":"");
+ $("chat").style.display=v==="c"?"block":"none";$("bot").style.display=v==="c"?"block":"none";$("rep").style.display=v==="r"?"block":"none";$("tro").style.display=v==="t"?"block":"none";$("mor").style.display=v==="m"?"block":"none";
+ if(v==="r")report();else if(v==="t")trophies();else if(v==="m")more();else chat_scroll()}
+$("nM").onclick=()=>show("m");$("fb").onclick=feedback;$("pv").onclick=()=>{D.set.priv=D.set.priv?0:1;applySet();save()};
+document.addEventListener("keydown",e=>{if(!D||$("md").style.display==="flex")return;const f=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+ if((e.ctrlKey||e.metaKey)&&e.key==="z"&&!f){e.preventDefault();me("desfazer");handle("desfazer")}
+ else if(e.altKey&&"1234".includes(e.key)){e.preventDefault();show("crtm"[+e.key-1])}
+ else if(!f&&e.key==="/"){e.preventDefault();show("c");$("tx").focus()}
+ else if(!f&&$("rep").style.display==="block"&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))move(e.key==="ArrowLeft"?-1:1)});
 const ss=S.get("pq_session");if(ss&&(S.get("pq_users")||{})[ss])start(ss,false);
 </script></body></html>
